@@ -1,5 +1,4 @@
 from rest_framework import generics
-from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import IsAuthenticated
 
 from .models import Women
@@ -17,9 +16,7 @@ class WomenAPIUpdate(generics.RetrieveUpdateAPIView):
     queryset = Women.objects.all()
     serializer_class = WomenSerializer
     permission_classes = (IsAuthenticated,)
-    authentication_classes = (
-        TokenAuthentication,
-    )  # Доступ только пользователям авторизированным по токену
+    # authentication_classes = (TokenAuthentication,)  # Доступ только пользователям авторизированным по токену
 
 
 class WomenAPIDestroy(generics.RetrieveDestroyAPIView):
